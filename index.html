@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Booking Form | SWYNEX Task 02</title>
+  <meta name="description" content="Booking form with validation and actionable error messages (synthetic practice data).">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-name">BookEasy <small>Service Booking</small></span>
+      </div>
+      <span class="badge">SWYNEX Task 02 &middot; Practice Project</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Book a Service</h1>
+      <p>Choose a service, pick an available time slot and confirm your booking. All data on this page is synthetic practice data.</p>
+    </div>
+  </section>
+
+  <main class="container layout">
+
+    <!-- ================= BOOKING FORM ================= -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Booking Details</h2>
+
+      <!-- Error summary: appears only when validation fails -->
+      <div id="errorSummary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+      <!-- novalidate: we use our own JavaScript validation so we can show custom messages -->
+      <form id="bookingForm" novalidate>
+
+        <div class="field">
+          <label for="customerName">Customer name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="customerName" name="customerName" placeholder="e.g. Asha Patel" autocomplete="off" aria-describedby="err-customerName">
+          <p class="error" id="err-customerName"></p>
+        </div>
+
+        <div class="field">
+          <label for="service">Service <span class="req" aria-hidden="true">*</span></label>
+          <select id="service" name="service" aria-describedby="err-service">
+            <option value="">Loading services...</option>
+          </select>
+          <p class="error" id="err-service"></p>
+        </div>
+
+        <div class="details-grid">
+          <div class="field">
+            <label for="serviceIdDisplay">Service ID</label>
+            <input type="text" id="serviceIdDisplay" readonly placeholder="Auto-filled">
+          </div>
+          <div class="field">
+            <label for="duration">Duration (minutes)</label>
+            <input type="text" id="duration" name="duration" readonly placeholder="Auto-filled" inputmode="decimal" aria-describedby="err-duration">
+            <p class="error" id="err-duration"></p>
+          </div>
+          <div class="field">
+            <label for="price">Price</label>
+            <input type="text" id="price" name="price" readonly placeholder="Auto-filled" inputmode="decimal" aria-describedby="err-price">
+            <p class="error" id="err-price"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="slot">Available slot <span class="req" aria-hidden="true">*</span></label>
+          <select id="slot" name="slot" disabled aria-describedby="err-slot">
+            <option value="">Select a service first</option>
+          </select>
+          <p class="error" id="err-slot"></p>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="testMode">
+          <span>Test mode: unlock Duration and Price so I can type invalid values (used for test T03)</span>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Book Now</button>
+          <button type="reset" class="btn btn-secondary" id="resetBtn">Reset</button>
+        </div>
+      </form>
+
+      <!-- Success message: appears only after a fully valid submission -->
+      <div id="successBox" class="success" role="status" hidden>
+        <h3>Booking confirmed</h3>
+        <dl id="successDetails"></dl>
+        <p class="note">This is a demo. Nothing is saved or sent anywhere.</p>
+      </div>
+    </section>
+
+    <!-- ================= SIDE PANEL ================= -->
+    <aside class="side">
+      <section class="card" aria-labelledby="summary-title">
+        <h2 id="summary-title">Selected service</h2>
+        <p id="summaryEmpty" class="muted">No service selected yet.</p>
+        <dl id="summaryList" class="summary" hidden>
+          <div><dt>Service ID</dt><dd id="sumId"></dd></div>
+          <div><dt>Name</dt><dd id="sumName"></dd></div>
+          <div><dt>Duration</dt><dd id="sumDuration"></dd></div>
+          <div><dt>Price</dt><dd id="sumPrice"></dd></div>
+          <div><dt>Available slot</dt><dd id="sumSlot"></dd></div>
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="rules-title">
+        <h2 id="rules-title">Validation rules</h2>
+        <ul class="rules">
+          <li>Name must not be empty.</li>
+          <li>A service must be selected.</li>
+          <li>Duration must be a positive number.</li>
+          <li>Price must be a positive number.</li>
+          <li>An available slot must be selected.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ================= IN-PAGE TEST RUNNER ================= -->
+  <section class="container tests">
+    <div class="card">
+      <h2>Validation test runner</h2>
+      <p class="muted">Click the button to run the test cases against the validation code. Results are calculated live in your browser &mdash; take a screenshot of this table as evidence.</p>
+      <button type="button" class="btn btn-primary" id="runTestsBtn">Run validation tests</button>
+      <div class="table-wrap">
+        <table id="testTable" hidden>
+          <thead>
+            <tr><th>ID</th><th>Test</th><th>Input</th><th>Expected</th><th>Observed</th><th>Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="testSummary" class="muted"></p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>SWYNEX Technologies &middot; Web Development Internship &middot; Task 02 &middot; All sample data is synthetic.</p>
+    </div>
+  </footer>
+
+  <!-- data.js holds a copy of practice-data.csv so the page works when opened directly (file://) -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

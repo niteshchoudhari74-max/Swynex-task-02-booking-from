@@ -1,0 +1,16 @@
+Browser test log - captured 2026-12-18T09:27:37Z
+Method: index.html opened via file:// in headless Google Chrome, driven by an automated Playwright script (run by the AI assistant outside this project).
+Each line below is the real page state read after clicking 'Book Now'.
+-----
+dropdown options: 25
+autofill: SERVICE-0001 84 306 [ '-- Select a slot --', '11:00' ]
+T01 {"summaryVisible":false,"successVisible":true,"errors":[],"success":"CustomerAsha PatelServiceSERVICE-0001 (Sample A)Duration84 minutesPrice306Slot11:00"}
+T02 {"summaryVisible":true,"successVisible":false,"errors":["customerName: Customer name is required. Please type your full name (for example: Asha Patel)."],"success":""}
+T03 {"summaryVisible":true,"successVisible":false,"errors":["price: Price must be greater than 0 (found -50). Enter a positive number such as 250."],"success":""}
+T04 {"summaryVisible":true,"successVisible":false,"errors":["duration: Duration must be greater than 0 minutes (found 0). Enter a positive number such as 60."],"success":""}
+T05 {"summaryVisible":true,"successVisible":false,"errors":["slot: Please select an available time slot for this service."],"success":""}
+T06 {"summaryVisible":true,"successVisible":false,"errors":["customerName: Customer name is required. Please type your full name (for example: Asha Patel).","service: Please select a service from the list. Its duration, price and slot appear automatically."],"success":""}
+after reset: name= "" duration= "" errorsVisible= false success= false
+runner: 6 of 6 tests passed.
+horizontal overflow on mobile: false
+console errors: []
